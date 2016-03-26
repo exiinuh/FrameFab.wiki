@@ -1,5 +1,5 @@
 # 1. LAPACK
-## Why do we reference LAPACK in FrameFab?
+## 1.1 Why do we reference LAPACK in FrameFab?
 
 A matrix's condition number is an essential indicator for its ill condition. For error analysis, please refer to [Intel developer website](https://software.intel.com/zh-cn/node/520873#28EF905D-EA65-4A4F-820B-78905610266D)
 
@@ -11,7 +11,7 @@ Thus, an convincing solution from stiffness computation have to be safeguarded b
 
 We introduce LAPACK here to calculate condition number.
 
-## Where to set the numerical tolerance in FrameFab?
+## 1.2 Where to set the numerical tolerance in FrameFab?
 We wrap nearly all internally computational related tolerance and data in Stiffness\GCommon.h
 
 For RMS tol and condition number tol, address:
@@ -25,11 +25,11 @@ For RMS tol and condition number tol, address:
 #endif
 ```
 
-## Config LAPACK for Visual Studio 2013 C++ project
+## 1.3 Config LAPACK for Visual Studio 2013 C++ project
 The following is copied and refined from a varies of websites to guide you through the configuration.
 I know it's painful but you have to endure.
 
-### Prebuilt libraries for Microsoft Visual Studio Projects  
+### 1.3.1 Prebuilt libraries for Microsoft Visual Studio Projects  
 **Requirement:** Mingw-32bit, please download MinGW Installation Manager by following through [MingW Getting Started](http://www.mingw.org/wiki/getting_started)
 - instructions
   1. Download the BLAS and LAPACK dll and lib (Win32 version) at [win32 BLAS dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.dll), [win32 BLAS lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.lib), [win32 LAPACK dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.dll), [win32 LAPACK lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.lib)
