@@ -42,3 +42,36 @@ I know it's painful but you have to endure.
 2. **"Debugging > Environment"**: *PATH=$(LAPACKDIR)\bin*;
 
 For more information, please consult [LAPACK for Windows](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries_intel), Especially **Using LAPACK subroutines in a Visual Studio C/C++ Project without a FORTRAN compiler** section for running lapack in VS C++ project.
+
+
+
+# 2. Frame3DD 
+## 2.1 What is Frame3DD?
+[Frame3DD](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html) is free open-source software for static and dynamic structural analysis of 2D and 3D frames and trusses with elastic and geometric stiffness.
+
+## 2.2 Why do we reference Frame3DD in FrameFab?
+we adopt the method of Frame3DD using [Gnuplot](http://www.gnuplot.info/) as a visualizer platform and you can download and Install gnuplot by [here](http://sourceforge.net/projects/gnuplot/files/gnuplot/4.6.3/gp463-win32-setup.exe/download). We directly generate gnuplot files *.plt in FrameFab.
+
+## 2.3 Getting stiffness computation result from FrameFab
+
+### 2.3.1 Output file type
+- [x] .3dd file format by [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html)
+- [x] .plt file format for gnuplot deformation visualing
+
+### 2.3.2 Output folder
+**FrameFab** generates several **aditional ouput files** used in plotting deformed frames. By default, these output files are sent to **C:\WINDOWS\Temp**. You can set the [environment variable](https://en.wikipedia.org/wiki/Environment_variable) **FRAMEFAB_OUTDIR** with the path to your desired temporary output directory (instructions below). The additional output files will then appear in the folder you have specified. 
+
+**Note:** .plt file, .3dd file and other intermediate computational file path **IS DIFFERENT FROM THAT OF THE RESULT DIR YOU CHOOSE WHEN YOU RUN FRAMEFAB**.
+
+### 2.3.3 Instructions
+1. **"My Computer > Properties > Advanced > Environment Variables"**: 
+ - Set the *PATH* and *FRAMEFAB_OUTDIR* environment variables.
+ - Set a new user variable name *FRAMEFAB_OUTDIR* with variable value to the desired path.
+
+ *Detailed information on how to set environment variables in Windows is [here](http://vlaurie.com/computers2/Articles/environment.htm), if you need it.*
+
+2. Navigate in your visual studio to find the stage that you need to get specific output data, set verbose = 1, write_data = 1, to allow you see copious intermediate computation related message screenplay in Console.
+ ```C++
+ Stiffness::CalculateD(VectorXd &D, const VectorXd &x, int verbose, int write_data, int cut_count)
+ ```
+3. harvest the result. The initial purpose for frame3dd file generation is for result comparsion, you can do it too by installing and using [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html).
