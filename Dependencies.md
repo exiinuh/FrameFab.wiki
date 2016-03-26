@@ -1,9 +1,11 @@
 # 1. LAPACK
+## 1.1 What is LAPACK
+[LAPACK](http://www.netlib.org/lapack/) is written in Fortran 90 and provides routines for solving systems of simultaneous linear equations, least-squares solutions of linear systems of equations, eigenvalue problems, and singular value problems.
 ## 1.1 Why do we reference LAPACK in FrameFab?
 
-A matrix's condition number is an essential indicator for its ill condition. For error analysis, please refer to [Intel developer website](https://software.intel.com/zh-cn/node/520873#28EF905D-EA65-4A4F-820B-78905610266D)
+A matrix's condition number is an essential indicator for its ill condition. For error analysis, please refer to [Intel developer website](https://software.intel.com/zh-cn/node/520873#28EF905D-EA65-4A4F-820B-78905610266D).
 
-Normally,  as addressed in this [site](http://math.stackexchange.com/questions/675474/what-is-the-practical-impact-of-a-matrixs-condition-number) by [Geoff Oxberry](http://math.stackexchange.com/users/21372/geoff-oxberry)
+Normally,  as addressed in this [site](http://math.stackexchange.com/questions/675474/what-is-the-practical-impact-of-a-matrixs-condition-number) by [Geoff Oxberry](http://math.stackexchange.com/users/21372/geoff-oxberry).
 >  a matrix with a condition number of 10e3 to 10e6 is not terribly problematic. 
 >  More problematic would be extremely ill-conditioned problems, with condition numbers exceeding 10e10 or so.
 
