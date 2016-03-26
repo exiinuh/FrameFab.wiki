@@ -1,7 +1,7 @@
 ## Deformation Computation Visualizer
 we adopt the method of [Frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html), using [Gnuplot](http://www.gnuplot.info/) as a visualizer platform. We directly generate gnuplot files *.plt in FrameFab.
 
-Download and Install gnuplot by [here](http://sourceforge.net/projects/gnuplot/files/gnuplot/4.6.3/gp463-win32-setup.exe/download)
+Download and Install gnuplot by [here](http://sourceforge.net/projects/gnuplot/files/gnuplot/4.6.3/gp463-win32-setup.exe/download).
 
 **FrameFab** generates several **aditional ouput files** used in plotting deformed frames. By default, these output files are sent to a temporary file folder. On Windows, the location of this folder defaults to **C:\WINDOWS\Temp**. If you would like your output files to be sent to another location, you can set the [environment variable](https://en.wikipedia.org/wiki/Environment_variable) **FRAMEFAB_OUTDIR** with the path to your desired temporary output directory (instructions below). The additional output files will then appear in the folder you have specified. 
 
