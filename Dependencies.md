@@ -63,9 +63,11 @@ we adopt the method of Frame3DD using [Gnuplot](http://www.gnuplot.info/) as a v
 
 ### 2.3.3 Instructions
 1. Navigate in your visual studio to find the stage that you need to get specific output data, set verbose = 1, write_data = 1, to allow you see copious intermediate computation related message screenplay in Console.
+
  ```C++
  Stiffness::CalculateD(VectorXd &D, const VectorXd &x, int verbose, int write_data, int cut_count)
  ```
+
 2. Open your mesh in FrameFab and set fixed points.
 3. Run *Calculate Deformation* to get output.
 4. Harvest the result. The initial purpose for frame3dd file generation is for result comparsion, you can do it too by installing and using [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html).
