@@ -7,7 +7,7 @@ we adopt the method of Frame3DD using [Gnuplot](http://www.gnuplot.info/) as a v
 ## 3. Getting stiffness computation result from FrameFab
 
 ### 3.1 Output file type
-- [x] .3dd file format by [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html)
+- [x] .3dd file format by [Frame3DD](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html)
 - [x] .plt file format for gnuplot deformation visualing
 
 ### 3.2 Output folder
@@ -22,4 +22,4 @@ we adopt the method of Frame3DD using [Gnuplot](http://www.gnuplot.info/) as a v
 
 - Open your mesh in FrameFab and set fixed points.
 - Run *Calculate Deformation* to get output.
-- Harvest the result. The initial purpose for frame3dd file generation is for result comparsion, you can do it too by installing and using [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html).
+- Harvest the result. The initial purpose for Frame3DD file generation is for result comparsion, you can do it too by installing and using [Frame3DD](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html).
