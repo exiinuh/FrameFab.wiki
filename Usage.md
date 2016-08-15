@@ -1,4 +1,4 @@
-## FrameFab instructions
+## 1. How to use it?
 - Read a .obj file into **FrameFab**.
 - Click **Choose ceiling**, choose the edges that you want them to be *ceiling*. Click again or press ESC to finish.
 - Click **Choose base**, choose the vertexes that you want them to be *base*. Click again or press ESC to finish.
