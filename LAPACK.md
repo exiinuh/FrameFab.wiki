@@ -31,13 +31,13 @@ The following is copied and refined from a varies of websites to guide you throu
 I know it's painful but you have to endure.
 
 ### 4.1 MinGW instructions
-1. Download MinGW-32bit Installation Manager by following through [MingW Getting Started](http://www.mingw.org/wiki/getting_started).
-2. **"My Computer > Properties > Advanced > Environment Variables"**:  add *$(MINGWDIR)\bin*
+- Download MinGW-32bit Installation Manager by following through [MingW Getting Started](http://www.mingw.org/wiki/getting_started).
+- **"My Computer > Properties > Advanced > Environment Variables"**:  add *$(MINGWDIR)\bin*
 
 ### 4.2 LAPACK instructions
-1. Download the BLAS and LAPACK dll at [win32 BLAS dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.dll), [win32 BLAS lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.lib), [win32 LAPACK dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.dll), [win32 LAPACK lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.lib).
-2. **"Linker > General > Additional Library Directory"**: add *include* path.
-3. **"Linker > Input > Additional Dependencies"**: add *liblapack.lib;libblas.lib*.
-4. **"My Computer > Properties > Advanced > Environment Variables"**:  add *$(LAPACKDIR)\bin*
+- Download the BLAS and LAPACK dll at [win32 BLAS dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.dll), [win32 BLAS lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.lib), [win32 LAPACK dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.dll), [win32 LAPACK lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.lib).
+- **"Linker > General > Additional Library Directory"**: add *include* path.
+- **"Linker > Input > Additional Dependencies"**: add *liblapack.lib;libblas.lib*.
+- **"My Computer > Properties > Advanced > Environment Variables"**:  add *$(LAPACKDIR)\bin*
 
 For more information, please consult [LAPACK for Windows](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries_intel), Especially **Using LAPACK subroutines in a Visual Studio C/C++ Project without a FORTRAN compiler** section for running lapack in VS C++ project.
