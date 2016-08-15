@@ -1,7 +1,6 @@
-# 1. LAPACK
-## 1.1 What is LAPACK?
+## 1. What is LAPACK?
 [LAPACK](http://www.netlib.org/lapack/) is written in Fortran 90 and provides routines for solving systems of simultaneous linear equations, least-squares solutions of linear systems of equations, eigenvalue problems, and singular value problems.
-## 1.2 Why do we reference LAPACK in FrameFab?
+## 2. Why do we reference LAPACK in FrameFab?
 
 A matrix's condition number is an essential indicator for its ill condition. For error analysis, please refer to [Intel developer website](https://software.intel.com/zh-cn/node/520873#28EF905D-EA65-4A4F-820B-78905610266D).
 
@@ -13,7 +12,7 @@ Thus, an convincing solution from stiffness computation have to be safeguarded b
 
 We introduce LAPACK here to calculate condition number.
 
-## 1.3 Where to set the numerical tolerance in FrameFab?
+## 3. Where to set the numerical tolerance in FrameFab?
 We wrap nearly all internally computational related tolerance and data in Stiffness\GCommon.h.
 
 For RMS tol and condition number tol, address:
@@ -27,47 +26,18 @@ For RMS tol and condition number tol, address:
 #endif
 ```
 
-## 1.4 Using LAPACK in Visual Studio 2013 C++ project
+## 4. Using LAPACK in Visual Studio 2013 C++ project
 The following is copied and refined from a varies of websites to guide you through the configuration.
 I know it's painful but you have to endure.
 
-### 1.4.1 MinGW instructions
+### 4.1 MinGW instructions
 1. Download MinGW-32bit Installation Manager by following through [MingW Getting Started](http://www.mingw.org/wiki/getting_started).
 2. **"My Computer > Properties > Advanced > Environment Variables"**:  add *$(MINGWDIR)\bin*
 
-### 1.4.2 LAPACK instructions
+### 4.2 LAPACK instructions
 1. Download the BLAS and LAPACK dll at [win32 BLAS dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.dll), [win32 BLAS lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/libblas.lib), [win32 LAPACK dll](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.dll), [win32 LAPACK lib](http://icl.cs.utk.edu/lapack-for-windows/libraries/VisualStudio/3.6.0/Dynamic-MINGW/Win32/liblapack.lib).
 2. **"Linker > General > Additional Library Directory"**: add *include* path.
 3. **"Linker > Input > Additional Dependencies"**: add *liblapack.lib;libblas.lib*.
 4. **"My Computer > Properties > Advanced > Environment Variables"**:  add *$(LAPACKDIR)\bin*
 
 For more information, please consult [LAPACK for Windows](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries_intel), Especially **Using LAPACK subroutines in a Visual Studio C/C++ Project without a FORTRAN compiler** section for running lapack in VS C++ project.
-
-
-
-# 2. Frame3DD 
-## 2.1 What is Frame3DD?
-[Frame3DD](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html) is free open-source software for static and dynamic structural analysis of 2D and 3D frames and trusses with elastic and geometric stiffness.
-
-## 2.2 Why do we reference Frame3DD in FrameFab?
-we adopt the method of Frame3DD using [Gnuplot](http://www.gnuplot.info/) as a visualizer platform and you can download and Install gnuplot by [here](http://sourceforge.net/projects/gnuplot/files/gnuplot/4.6.3/gp463-win32-setup.exe/download). We directly generate gnuplot files *.plt in FrameFab.
-
-## 2.3 Getting stiffness computation result from FrameFab
-
-### 2.3.1 Output file type
-- [x] .3dd file format by [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html)
-- [x] .plt file format for gnuplot deformation visualing
-
-### 2.3.2 Output folder
-**FrameFab** generates several **aditional ouput files** used in plotting deformed frames. These output files are sent to *FrameFab result directory*, the same one that you choose when running FrameFab. 
-
-### 2.3.3 Instructions
-1. Navigate in your visual studio to find the stage that you need to get specific output data, set verbose = 1, write_data = 1, to allow you see copious intermediate computation related message screenplay in Console.
-
- ```C++
- Stiffness::CalculateD(VectorXd &D, const VectorXd &x, int verbose, int write_data, int cut_count)
- ```
-
-2. Open your mesh in FrameFab and set fixed points.
-3. Run *Calculate Deformation* to get output.
-4. Harvest the result. The initial purpose for frame3dd file generation is for result comparsion, you can do it too by installing and using [frame3dd](http://svn.code.sourceforge.net/p/frame3dd/code/trunk/doc/Frame3DD-manual.html).
