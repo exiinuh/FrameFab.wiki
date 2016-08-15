@@ -1,7 +1,7 @@
-# 1. What is PWF?
+## 1. What is PWF?
 A **PWF file format** is a mesh format used for the storage of object information in **FrameFab**. While OBJ files are compatible with FrameFab, PWF files are actually the extended version of OBJ files that containing extra information from FrameFab results.
 
-# 2. Instructions about PWF
+## 2. Instructions about PWF
 Take **pyramid.pwf** as an example, which is a result of **GraphCut**.
 ```C++
 /* vertex x y z*/
